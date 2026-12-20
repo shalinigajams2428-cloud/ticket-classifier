@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket Classifier Architecture</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .subtitle { margin: 0 0 24px; color: #64748b; }
+    .diagram { display: grid; grid-template-columns: 180px 180px 180px 180px 180px; gap: 16px; align-items: center; min-width: 940px; }
+    .stage { position: relative; min-height: 104px; border: 1px solid #cbd5e1; border-radius: 14px; background: white; padding: 16px; box-shadow: 0 8px 24px rgba(15,23,42,.06); }
+    .stage strong { display: block; margin-bottom: 8px; }
+    .stage code { color: #475569; font-size: 12px; }
+    .customer { border-color: #818cf8; background: #eef2ff; }
+    .gateway { border-color: #60a5fa; background: #eff6ff; }
+    .decision { min-height: 76px; display: grid; place-items: center; text-align: center; border-radius: 50%; aspect-ratio: 1; border: 2px solid #94a3b8; }
+    .decision-wrap { display: grid; gap: 10px; }
+    .arrow { color: #64748b; text-align: center; font-weight: 700; }
+    .flow { display: grid; grid-template-columns: 180px 46px 180px 46px 180px 46px 180px 46px 180px; align-items: center; gap: 0; min-width: 940px; }
+    .branches { margin-top: 18px; display: grid; grid-template-columns: 180px 180px 180px; gap: 16px; margin-left: 452px; }
+    .category { min-height: 86px; text-align: center; }
+    .security { border-color: #f87171; background: #fef2f2; }
+    .technical { border-color: #fb923c; background: #fff7ed; }
+    .general { border-color: #4ade80; background: #f0fdf4; }
+    .result { margin-top: 18px; border-color: #22d3ee; background: #ecfeff; max-width: 180px; margin-left: 452px; text-align: center; }
+    .legend { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 28px; }
+    .legend article { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .legend h2 { font-size: 14px; margin: 0 0 6px; }
+    .legend p { margin: 0; color: #64748b; font-size: 13px; }
+    @media (max-width: 980px) { .diagram-shell { overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI Customer Support Ticket Classifier</h1>
+    <p class="subtitle">Message intake, rule-based processing, and final category prediction</p>
+    <section class="diagram-shell" aria-label="Architecture diagram">
+      <div class="flow">
+        <article class="stage customer">
+          <strong>Customer</strong>
+          <code>Support message</code>
+        </article>
+        <div class="arrow" aria-label="flows to">→</div>
+        <article class="stage gateway">
+          <strong>Inbound channel</strong>
+          <code>Text message</code>
+        </article>
+        <div class="arrow" aria-label="flows to">→</div>
+        <article class="stage">
+          <strong>Classifier function</strong>
+          <code>classify_ticket(message)</code>
+        </article>
+        <div class="arrow" aria-label="flows to">→</div>
+        <article class="stage">
+          <strong>Normalization</strong>
+          <code>message.lower()</code>
+        </article>
+        <div class="arrow" aria-label="flows to">→</div>
+        <article class="decision-wrap">
+          <div class="decision"><strong>“hacked”?</strong></div>
+        </article>
+      </div>
+      <div class="branches" aria-label="Predicted category branches">
+        <article class="stage category security"><strong>Security</strong><code>hacked match</code></article>
+        <article class="stage category technical"><strong>Technical</strong><code>login match</code></article>
+        <article class="stage category general"><strong>General</strong><code>no keyword match</code></article>
+      </div>
+      <article class="stage result"><strong>Final category</strong><code>return prediction</code></article>
+    </section>
+    <section class="legend" aria-label="Decision flow details">
+      <article>
+        <h2>1. Normalize</h2>
+        <p>The message is converted to lowercase for case-insensitive keyword checks.</p>
+      </article>
+      <article>
+        <h2>2. Test rules</h2>
+        <p>If “hacked” is found, predict Security. Otherwise, check for “login” and predict Technical.</p>
+      </article>
+      <article>
+        <h2>3. Return fallback</h2>
+        <p>When neither keyword is present, the classifier predicts General.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

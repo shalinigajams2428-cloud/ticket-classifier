@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "ticket-classifier-architecture",
+      "displayName": "AI Ticket Classifier Architecture",
+      "description": "Visualizes how customer messages flow through the ticket classifier and predict a category.",
+      "actions": [
+        {
+          "name": "get_mermaid",
+          "description": "Returns Mermaid source for the architecture diagram."
+        }
+      ]
+    }
+  ]
+}
